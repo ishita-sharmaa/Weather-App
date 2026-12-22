@@ -1,4 +1,3 @@
-const apiKey = "3f6eac8548985367ed3b9825bedf6e92";
 
 const cityInput = document.getElementById("cityInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -35,13 +34,11 @@ async function getWeather(city) {
     searchBtn.textContent = "Loading...";
     searchBtn.disabled = true;
 
-    const response = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
-    );
+const response = await fetch(`/api/weather?city=${encodeURIComponent(city)}`);
 
-    if (!response.ok) throw new Error("City not found. Please check the spelling.");
+if (!response.ok) throw new Error("City not found. Please check the spelling.");
 
-    const data = await response.json();
+const data = await response.json();
 
     cityName.textContent = `${data.name}, ${data.sys.country}`;
     temperature.textContent = `${Math.round(data.main.temp)}°C`;
